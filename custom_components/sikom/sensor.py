@@ -192,6 +192,23 @@ async def async_setup_entry(
             continue
         entities.append(SikomRelayProbeTempSensor(coordinator, did))
 
+    # Frittstående temperaturfølere i sensorgruppen (AppView v4).
+    props = (coordinator.data or {}).get("props", {})
+    temperature_device_ids = {
+        int(did)
+        for platform in ("climate", "switch")
+        for did in coordinator.device_map.get(platform, [])
+    }
+    for device_id in coordinator.device_map.get("sensor", []):
+        did = int(device_id)
+        if did in temperature_device_ids:
+            continue
+        # Test mot None, slik at også numerisk 0 °C oppretter en sensor.
+        if _to_float_safe(props.get((did, "temperature"))) is None:
+            continue
+        entities.append(SikomStandaloneTempSensor(coordinator, did))
+        temperature_device_ids.add(did)
+
     # Alarm-melding (diagnostikk)
     entities.append(SikomGatewayAlarmMessageSensor(coordinator))
 
@@ -320,6 +337,39 @@ class SikomRelayProbeTempSensor(CoordinatorEntity, SensorEntity):
     def available(self) -> bool:
         # Følg coordinator/gateway. Manglende verdi blir bare "Ukjent".
         return super().available
+
+
+class SikomStandaloneTempSensor(CoordinatorEntity, SensorEntity):
+    """Temperatur fra en frittstående AppView-føler, f.eks. GSM Remote 12–24 M1."""
+
+    _attr_has_entity_name = True
+    entity_description = MEASURED_TEMP_DESC
+
+    def __init__(self, coordinator, device_id: int) -> None:
+        super().__init__(coordinator)
+        self._device_id = int(device_id)
+        base_name = (
+            coordinator.name_map.get("sensor", {}).get(self._device_id)
+            or f"Sikom Temperature Sensor {self._device_id}"
+        )
+        self._attr_unique_id = f"sikom_temperature_{self._device_id}"
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, f"device_{self._device_id}")},
+            name=base_name,
+            manufacturer="Sikom",
+            model="Temperature Sensor",
+        )
+
+    @property
+    def name(self) -> str:
+        return self.entity_description.name
+
+    @property
+    def native_value(self) -> float | None:
+        raw = (self.coordinator.data or {}).get("props", {}).get(
+            (self._device_id, "temperature")
+        )
+        return _to_float_safe(raw)
 
 
 class SikomGatewayAlarmMessageSensor(CoordinatorEntity, SensorEntity):
