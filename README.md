@@ -39,6 +39,18 @@ For enheter som rapporterer faktisk temperatur (f.eks. *SI-4*, *Eco Glamox Recei
 For *Eco Controller 3* med kablede temperaturfølere opprettes én temperatursensor per relé
 (f.eks. *Temperatur Relé 1* og *Temperatur Relé 2*).
 
+### Frittstående temperaturfølere
+
+Frittstående følere, blant annet de to temperaturprobene på **GSM Remote 12–24 M1**,
+får én temperatursensor per valgt enhet i sensorgruppen når AppView v4 rapporterer
+en numerisk `temperature` ved oppsett. **0 °C er en gyldig måling**.
+Manglende eller ugyldige verdier (f.eks. `X`) oppretter ingen sensor ved oppsett;
+dersom verdien senere mangler, viser den opprettede sensoren ukjent verdi.
+
+Velg følerne under Sikom-konfigurasjonen og last integrasjonen på nytt etter oppgradering.
+Sensoren bruker enhetsnavnet fra Sikom, °C og måleverdier for temperaturhistorikk.
+Støtten er basert på rapporterte AppView-data; testing på fysisk GSM Remote gjenstår.
+
 ### Relédiagnostikk (nytt i v1.1.7)
 
 For termostater opprettes to valgfrie diagnostikkentiteter, **deaktivert som standard**:
