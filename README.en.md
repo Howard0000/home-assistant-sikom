@@ -39,6 +39,18 @@ For devices that report actual temperature (e.g. *SI-4*, *Eco Glamox Receiver*, 
 For *Eco Controller 3* with wired temperature probes, one temperature sensor per relay is created
 (e.g. *Temperature Relay 1* and *Temperature Relay 2*).
 
+### Standalone temperature probes
+
+Standalone probes, including the two temperature probes on **GSM Remote 12–24 M1**,
+get one temperature sensor per selected device in the sensor group when AppView v4
+reports a numeric `temperature` during setup. **0 °C is a valid reading**.
+Missing or invalid values (such as `X`) do not create a sensor during setup;
+if a value later disappears, an existing sensor reports an unknown value.
+
+Select the probes in the Sikom configuration and reload the integration after upgrading.
+Sensors use the Sikom device name, °C, and temperature measurement statistics.
+Support is based on reported AppView data; physical GSM Remote testing is still pending.
+
 ### Relay diagnostics (new in v1.1.7)
 
 Two optional diagnostic entities are created for thermostats, **disabled by default**:
