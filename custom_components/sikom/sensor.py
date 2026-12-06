@@ -353,11 +353,18 @@ class SikomStandaloneTempSensor(CoordinatorEntity, SensorEntity):
             or f"Sikom Temperature Sensor {self._device_id}"
         )
         self._attr_unique_id = f"sikom_temperature_{self._device_id}"
+        # Match the meter entities sharing this device, even if their values are invalid.
+        available_keys = _props_keys_for_device(coordinator, self._device_id)
+        is_meter = any(
+            candidate in available_keys
+            for _, candidates in METER_METRICS
+            for candidate in candidates
+        )
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, f"device_{self._device_id}")},
             name=base_name,
             manufacturer="Sikom",
-            model="Temperature Sensor",
+            model="Energy Meter" if is_meter else "Temperature Sensor",
         )
 
     @property
