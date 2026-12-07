@@ -49,7 +49,7 @@ if a value later disappears, an existing sensor reports an unknown value.
 
 Select the probes in the Sikom configuration and reload the integration after upgrading.
 Sensors use the Sikom device name, °C, and temperature measurement statistics.
-Support is based on reported AppView data; physical GSM Remote testing is still pending.
+Support has been tested on a physical GSM Remote 12–24 M1.
 
 ### Relay diagnostics (new in v1.1.7)
 

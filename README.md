@@ -49,7 +49,7 @@ dersom verdien senere mangler, viser den opprettede sensoren ukjent verdi.
 
 Velg følerne under Sikom-konfigurasjonen og last integrasjonen på nytt etter oppgradering.
 Sensoren bruker enhetsnavnet fra Sikom, °C og måleverdier for temperaturhistorikk.
-Støtten er basert på rapporterte AppView-data; testing på fysisk GSM Remote gjenstår.
+Støtten er testet på fysisk GSM Remote 12–24 M1.
 
 ### Relédiagnostikk (nytt i v1.1.7)
 

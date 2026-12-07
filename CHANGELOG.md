@@ -1,15 +1,26 @@
 # Changelog
 
-## [Unreleased]
-### Frittstående temperaturfølere / Standalone temperature probes
+## [1.1.8] – 2026-12-07
+### 🌡️ Frittstående temperaturfølere (GSM Remote 12–24 M1)
 
-- Oppretter en temperatursensor for valgte enheter i sensorgruppen som rapporterer numerisk `temperature` fra AppView v4, inkludert temperaturprobene på GSM Remote 12–24 M1.
-- Numerisk 0 °C godtas. Manglende og ugyldige verdier oppretter ingen sensor ved oppsett.
-- Eksisterende Wallas-, termostat-, relé- og AMS-håndtering og deres entitets-ID-er beholdes.
-- Creates a temperature sensor for selected devices in the sensor group reporting numeric AppView v4 `temperature`, including GSM Remote 12–24 M1 temperature probes.
-- Numeric 0 °C is accepted. Missing and invalid values do not create sensors during setup.
-- Preserves existing Wallas, thermostat, relay, and AMS handling and entity unique IDs.
-- Basert på rapporterte API-data; fysisk testing gjenstår. Based on reported API data; hardware validation is pending.
+- Ny temperatursensor for valgte enheter i sensorgruppen som rapporterer numerisk `temperature` i AppView v4, blant annet de to temperaturprobene på **GSM Remote 12–24 M1**.
+- 0 °C regnes som gyldig måling. Manglende eller ugyldige verdier (f.eks. `X`) oppretter ingen sensor ved oppsett.
+- Enheter som også har AMS-målinger beholder modellnavnet `Energy Meter`.
+- Eksisterende termostat-, relé- og AMS-håndtering og entitets-ID-er er uendret.
+- Testet på fysisk GSM Remote 12–24 M1 av bidragsyter, og regresjonstestet på HA Test (SI-3, SI-4, AMS, releer).
+- Takk til @jkirkebo for bidraget (#7).
+
+---
+
+## [1.1.8] – 2026-12-07
+### 🌡️ Standalone temperature probes (GSM Remote 12–24 M1)
+
+- New temperature sensor for selected devices in the sensor group reporting numeric AppView v4 `temperature`, including the two temperature probes on **GSM Remote 12–24 M1**.
+- 0 °C is a valid reading. Missing or invalid values (e.g. `X`) do not create a sensor during setup.
+- Devices that also have AMS metrics keep the `Energy Meter` model name.
+- Existing thermostat, relay and AMS handling and entity unique IDs are unchanged.
+- Tested on a physical GSM Remote 12–24 M1 by the contributor, and regression-tested on HA Test (SI-3, SI-4, AMS, relays).
+- Thanks to @jkirkebo for the contribution (#7).
 
 ---
 
