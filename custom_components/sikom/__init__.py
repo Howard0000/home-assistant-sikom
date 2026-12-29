@@ -23,7 +23,7 @@ from .coordinator import SikomDataCoordinator
 
 _LOGGER = logging.getLogger(__name__)
 
-PLATFORMS: list[str] = ["climate", "switch", "sensor", "binary_sensor"]
+PLATFORMS: list[str] = ["climate", "switch", "sensor", "binary_sensor", "number"]
 
 # "Pakkenavn" for å gjøre feilsøking enklere i GitHub-issues
 _REGISTRY_CLEANUP_TAG = "registry-cleanup"
